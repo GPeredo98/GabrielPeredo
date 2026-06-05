@@ -1,0 +1,23 @@
+.navbar {
+  height: 64px;
+  background: #1f2937;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 2rem;
+
+  color: white;
+
+  &__menu {
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+  }
+
+  a {
+    color: white;
+    text-decoration: none;
+  }
+}

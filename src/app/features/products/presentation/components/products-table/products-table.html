@@ -1,0 +1,25 @@
+<div class="products-container">
+	<h1>Products List</h1>
+	<table class="products-table">
+		<thead>
+			<tr>
+				<th>Logo</th>
+				<th>Name</th>
+				<th>Description</th>
+				<th>Date Release</th>
+				<th>Date Revision</th>
+			</tr>
+		</thead>
+		<tbody>
+			@for(product of products; track product.id) {
+				<tr>
+					<td><img [src]="product.logo" alt="{{ product.name }} logo" width="50"></td>
+					<td>{{ product.name }}</td>
+					<td>{{ product.description }}</td>
+					<td>{{ product.dateRelease | date }}</td>
+					<td>{{ product.dateRevision | date }}</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</div>

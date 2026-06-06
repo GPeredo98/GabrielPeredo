@@ -17,8 +17,8 @@ export class ProductsFacade {
 	public loadProducts() {
 		this.loading.set(true);
 		this._getProductsUseCase.execute().subscribe({
-			next: (response) => {
-				this.products.set(response.data);
+			next: (products) => {
+				this.products.set(products);
 				this.loading.set(false);
 			},
 			error: (error) => {

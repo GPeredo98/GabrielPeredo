@@ -4,20 +4,18 @@
 
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
 
   padding: 0 2rem;
 
   color: white;
 
-  &__menu {
-    display: flex;
-    gap: 1rem;
-    list-style: none;
-  }
+}
 
-  a {
-    color: white;
-    text-decoration: none;
-  }
+.navbar-brand {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-weight: 600;
+	font-size: 1.5rem;
 }

@@ -1,13 +1,94 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Product } from '../../../domain/entities/product.entity';
 import { DatePipe } from '@angular/common';
+import { InfoTooltip } from '@shared/components/info-tooltip/info-tooltip';
+import { FormsModule } from '@angular/forms';
+import { FormMode } from '@shared/enums/form-mode.enum';
 
 @Component({
-  selector: 'app-products-table',
-  imports: [DatePipe],
+  selector: 'bp-products-table',
+  imports: [DatePipe, InfoTooltip, FormsModule],
   templateUrl: './products-table.html',
   styleUrl: './products-table.scss',
 })
 export class ProductsTable {
+
   @Input({ required: true }) products!: Product[];
+  @Output() openForm = new EventEmitter<{ mode: FormMode, product?: Product }>();
+
+  public pageSize = 5;
+  public currentPage = 1;
+  private _searchTerm = '';
+
+  public readonly DESCRIPTION_TOOLTIP = 'Esta es la descripción del producto. Proporciona más detalles sobre el producto.';
+  public readonly RELEASE_TOOLTIP = 'Esta es la fecha cuando se lanzó por primera vez el producto.';
+  public readonly REVISION_TOOLTIP = 'Esta es la fecha cuando se revisó por última vez el producto.';
+
+  get searchTerm(): string {
+    return this._searchTerm;
+  }
+
+  set searchTerm(value: string) {
+    this._searchTerm = value;
+    this.currentPage = 1;
+  }
+
+  get filteredProducts(): Product[] {
+    const term = this._searchTerm.trim().toLowerCase();
+    if (!term) return this.products;
+    return this.products.filter(product =>
+      product.name.toLowerCase().includes(term) ||
+      product.description.toLowerCase().includes(term)
+    );
+  }
+
+  get totalResults(): number {
+    return this.filteredProducts.length;
+  }
+
+  get totalPages(): number {
+    return Math.max(1, Math.ceil(this.totalResults / this.pageSize));
+  }
+
+  get safeCurrentPage(): number {
+    return Math.min(this.currentPage, this.totalPages);
+  }
+
+  get paginatedProducts(): Product[] {
+    const start = (this.safeCurrentPage - 1) * this.pageSize;
+    const end = start + this.pageSize;
+    return this.filteredProducts.slice(start, end);
+  }
+
+  get isPreviousDisabled(): boolean {
+    return this.safeCurrentPage <= 1;
+  }
+
+  get isNextDisabled(): boolean {
+    return this.safeCurrentPage >= this.totalPages;
+  }
+
+  previousPage() {
+    if (this.isPreviousDisabled) return;
+    this.currentPage = this.safeCurrentPage - 1;
+  }
+
+  nextPage() {
+    if (this.isNextDisabled) return;
+    this.currentPage = this.safeCurrentPage + 1;
+  }
+
+  onPageSizeChange() {
+    this.currentPage = 1;
+  }
+
+  onImageError(event: Event) {
+    const img = event.target as HTMLImageElement;
+    img.onerror = null;
+    img.src = '/placeholder.svg';
+  }
+
+  addProduct() {
+    this.openForm.emit({ mode: FormMode.CREATE });
+  }
 }

@@ -1,19 +1,26 @@
 <div class="products-container">
-	<h1>Products List</h1>
+	<div class="products-table-caption">
+		<input type="text" placeholder="Buscar..." [(ngModel)]="searchTerm" class="search-input" />
+		<button class="add-product-button" (click)="addProduct()">Agregar</button>
+	</div>
 	<table class="products-table">
 		<thead>
 			<tr>
 				<th>Logo</th>
-				<th>Name</th>
-				<th>Description</th>
-				<th>Date Release</th>
-				<th>Date Revision</th>
+				<th>Nombre del producto</th>
+				<th>Descripción <bp-info-tooltip [text]="DESCRIPTION_TOOLTIP" /></th>
+				<th>Fecha de liberación <bp-info-tooltip [text]="RELEASE_TOOLTIP" /></th>
+				<th>Fecha de reestructuración <bp-info-tooltip [text]="REVISION_TOOLTIP" /></th>
 			</tr>
 		</thead>
 		<tbody>
-			@for(product of products; track product.id) {
+			@for(product of paginatedProducts; track product.id) {
 				<tr>
-					<td><img [src]="product.logo" alt="{{ product.name }} logo" width="50"></td>
+					<td>
+						<div class="product-image">
+							<img [src]="product.logo" alt="{{ product.name }} logo" width="50" (error)="onImageError($event)">
+						</div>
+					</td>
 					<td>{{ product.name }}</td>
 					<td>{{ product.description }}</td>
 					<td>{{ product.dateRelease | date }}</td>
@@ -22,4 +29,17 @@
 			}
 		</tbody>
 	</table>
+	<div class="products-table-pagination">
+		<span>{{ totalResults }} resultados</span>
+		<div>
+			<button class="pagination-button" [disabled]="isPreviousDisabled" (click)="previousPage()">Anterior</button>
+			<span class="pagination-info">Página {{ safeCurrentPage }} de {{ totalPages }}</span>
+			<button class="pagination-button" [disabled]="isNextDisabled" (click)="nextPage()">Siguiente</button>
+		</div>
+		<select class="pagination-selector" [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
+			<option [ngValue]="5">5</option>
+			<option [ngValue]="10">10</option>
+			<option [ngValue]="20">20</option>
+		</select>
+	</div>
 </div>

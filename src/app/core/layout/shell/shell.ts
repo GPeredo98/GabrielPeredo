@@ -3,7 +3,7 @@ import { Navbar } from '../navbar/navbar';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
-  selector: 'app-shell',
+  selector: 'bp-shell',
   imports: [Navbar, RouterOutlet],
   templateUrl: './shell.html',
   styleUrl: './shell.scss',

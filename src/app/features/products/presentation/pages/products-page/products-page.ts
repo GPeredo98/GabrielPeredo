@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { ProductsTable } from '../../components/products-table/products-table';
 import { ProductsFacade } from '../../../application/facades/products.facade';
+import { ProductsForm } from "../../components/products-form/products-form";
 
 @Component({
-  selector: 'app-products-page',
-  imports: [ProductsTable],
+  selector: 'bp-products-page',
+  imports: [ProductsTable, ProductsForm],
   templateUrl: './products-page.html',
   styleUrl: './products-page.scss',
 })

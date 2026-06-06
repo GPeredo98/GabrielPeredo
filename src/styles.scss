@@ -12,3 +12,62 @@ body {
   background: #f3f4f6;
   color: #111827;
 }
+
+.bp-button {
+  color: black;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-weight: 600;
+  cursor: pointer;
+
+  &.primary {
+    background-color: #f6be3b;
+    color: black;
+    &:disabled {
+      background-color: #f7e1ad;
+      color: #9ca3af;
+    }
+    &:not(:disabled):hover {
+      background-color: #ffca4f;
+    }
+  }
+
+  &.secondary {
+    background-color: #d0d0d0;
+    &:disabled {
+      background-color: #e5e7eb;
+      color: #9ca3af;
+    }
+    &:not(:disabled):hover {
+      background-color: #dddddd;
+    }
+  }
+
+  &:disabled {
+    cursor: default;
+    box-shadow: none;
+  }
+}
+
+.bp-input {
+  padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 0.875rem;
+
+  &:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+  }
+}
+
+.bp-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.7rem;
+}

@@ -1,2 +1,9 @@
-<bp-products-table [products]="productsFacade.products()"></bp-products-table>
-<bp-products-form></bp-products-form>
+@if (currentView === 'table') {
+   <bp-products-table [products]="productsFacade.products()" (openForm)="onOpenForm($event)"></bp-products-table>
+}
+@else if (currentView === 'form') {
+  <bp-products-form (back)="onBack()"></bp-products-form>
+}
+@else {
+  <p>Vista no válida</p>
+}

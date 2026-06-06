@@ -1,1 +1,37 @@
-<p>products-form works!</p>
+<div class="products-form-container">
+	<div class="form-header">
+		<h2>{{ formMode === UPDATE ? 'FORMULARIO DE EDICIÓN' : 'FORMULARIO DE REGISTRO' }}</h2>
+	</div>
+	<div class="form-content">
+		<form class="bp-form" (ngSubmit)="submitForm()">
+			<div class="form-group">
+				<label for="name">ID</label>
+				<input id="name" class="bp-input" type="text" [(ngModel)]="product.name" name="name" required />
+			</div>
+			<div class="form-group">
+				<label for="name">Nombre</label>
+				<input id="name" class="bp-input" type="text" [(ngModel)]="product.name" name="name" required />
+			</div>
+			<div class="form-group">
+				<label for="description">Descripción</label>
+				<textarea id="description" class="bp-input" [(ngModel)]="product.description" name="description" required></textarea>
+			</div>
+			<div class="form-group">
+				<label for="logo">URL del logo</label>
+				<input id="logo" class="bp-input" type="text" [(ngModel)]="product.logo" name="logo" />
+			</div>
+			<div class="form-group">
+				<label for="dateRelease">Fecha de liberación</label>
+				<input id="dateRelease" class="bp-input" type="date" [(ngModel)]="product.dateRelease" name="dateRelease" required />
+			</div>
+			<div class="form-group">
+				<label for="dateRevision">Fecha de revisión</label>
+				<input id="dateRevision" class="bp-input" type="date" [(ngModel)]="product.dateRevision" name="dateRevision" />
+			</div>
+		</form>
+	</div>
+	<div class="form-footer">
+		<button class="bp-button secondary" type="submit">Reiniciar</button>
+		<button class="bp-button primary" type="submit" disabled>Enviar</button>
+	</div>
+</div>

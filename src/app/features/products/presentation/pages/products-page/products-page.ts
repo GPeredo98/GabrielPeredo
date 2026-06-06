@@ -10,12 +10,23 @@ import { ProductsForm } from "../../components/products-form/products-form";
   styleUrl: './products-page.scss',
 })
 export class ProductsPage implements OnInit {
+
+  public currentView: 'table' | 'form' = 'table';
+
   constructor(
     public readonly productsFacade: ProductsFacade
   ) { }
 
   ngOnInit(): void {
     this.productsFacade.loadProducts();
+  }
+
+  onOpenForm(event: { mode: string, product?: any }) {
+    this.currentView = 'form';
+  }
+
+  onBack() {
+    this.currentView = 'table';
   }
 
 }

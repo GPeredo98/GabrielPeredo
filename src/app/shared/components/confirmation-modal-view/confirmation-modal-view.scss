@@ -13,14 +13,18 @@
 .modal-container {
 	background: #fff;
 	border-radius: 12px;
-	padding: 1.5rem;
+	padding: 1rem;
 	max-width: 500px;
 	width: 100%;
 	box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
 }
 
+.modal-message {
+	margin: 15px 25px;
+}
+
 .modal-footer {
 	display: flex;
-	justify-content: flex-end;
+	justify-content: center;
 	gap: 0.5rem;
 }

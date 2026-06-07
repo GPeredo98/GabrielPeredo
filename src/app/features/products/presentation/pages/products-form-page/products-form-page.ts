@@ -12,6 +12,7 @@ import { Product } from '@features/products/domain/entities/product.entity';
     <bp-products-form-view
       [formMode]="formMode"
       [product]="selectedProduct"
+      [saving]="productsFacade.isSaving()"
       (createProduct)="onCreateProduct($event)"
       (updateProduct)="onUpdateProduct($event)">
     </bp-products-form-view>

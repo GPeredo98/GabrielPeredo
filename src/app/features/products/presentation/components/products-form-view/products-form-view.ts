@@ -14,11 +14,13 @@ export class ProductsFormView implements OnInit, OnChanges {
 
   @Input() formMode: FormMode = FormMode.CREATE;
   @Input() product: Product | null = null;
+  @Input() saving = false;
 
   @Output() createProduct = new EventEmitter<Product>();
   @Output() updateProduct = new EventEmitter<Product>();
 
   private _initialProduct: Product | null = null;
+  private _isSubmitting = false;
 
   public readonly CREATE = FormMode.CREATE;
   public readonly UPDATE = FormMode.UPDATE;
@@ -48,9 +50,17 @@ export class ProductsFormView implements OnInit, OnChanges {
   }
 
   ngOnChanges(changes: SimpleChanges): void {
+    if (changes['saving']) {
+      this._isSubmitting = this.saving;
+    }
+
     if (changes['product']) {
       this._loadProductInForm();
     }
+  }
+
+  get isSubmitting(): boolean {
+    return this.saving || this._isSubmitting;
   }
 
   public isFieldInvalid(fieldName: string): boolean {
@@ -88,6 +98,10 @@ export class ProductsFormView implements OnInit, OnChanges {
   }
 
   public restartForm(): void {
+    if (this.isSubmitting) {
+      return;
+    }
+
     if (this.formMode === FormMode.UPDATE && this._initialProduct) {
       this._patchForm(this._initialProduct);
       this.productForm.markAsPristine();
@@ -110,6 +124,8 @@ export class ProductsFormView implements OnInit, OnChanges {
       this.productForm.markAllAsTouched();
       return;
     }
+
+    this._isSubmitting = true;
 
     const formValue = this.productForm.getRawValue();
     const product: Product = {

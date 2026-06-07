@@ -12,6 +12,7 @@ import { Product } from '@features/products/domain/entities/product.entity';
   template: `
     <bp-products-table-view
       [products]="productsFacade.products()"
+      [loading]="productsFacade.isLoading()"
       (openForm)="onOpenForm($event)"
       (confirmDeleteProduct)="onConfirmDeleteProduct($event)">
     </bp-products-table-view>

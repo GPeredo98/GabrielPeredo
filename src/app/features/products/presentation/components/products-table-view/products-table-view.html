@@ -17,31 +17,44 @@
 				</tr>
 			</thead>
 			<tbody>
-				@for(product of paginatedProducts; track product.id) {
-					<tr>
-						<td>
-							<div class="product-image">
-								<img [src]="product.logo" alt="{{ product.name }} logo" width="50" (error)="onImageError($event)">
-							</div>
-						</td>
-						<td [title]="'ID: '+product.id">{{ product.name }}</td>
-						<td>{{ product.description }}</td>
-						<td>{{ product.dateRelease | date : 'dd/MM/yyyy' }}</td>
-						<td>{{ product.dateRevision | date : 'dd/MM/yyyy' }}</td>
-						<td>
-							<div class="action-menu-wrapper">
-								<button class="bp-button tertiary action-menu-trigger" type="button" (click)="toggleMenu(product, $event)">
-									<img src="/more-vertical.svg" alt="Más opciones" width="26" />
-								</button>
-								@if (isMenuOpen(product.id)) {
-									<div class="action-menu" (click)="$event.stopPropagation()">
-										<button type="button" class="action-menu-item" (click)="editProduct(product)">Editar</button>
-										<button type="button" class="action-menu-item danger" (click)="removeProduct(product)">Eliminar</button>
-									</div>
-								}
-							</div>
-						</td>
-					</tr>
+				@if (loading) {
+					@for (row of skeletonRows; track $index) {
+						<tr class="skeleton-row" aria-hidden="true">
+							<td><div class="skeleton skeleton-avatar"></div></td>
+							<td><div class="skeleton skeleton-text"></div></td>
+							<td><div class="skeleton skeleton-text"></div></td>
+							<td><div class="skeleton skeleton-date"></div></td>
+							<td><div class="skeleton skeleton-date"></div></td>
+							<td><div class="skeleton skeleton-action"></div></td>
+						</tr>
+					}
+				} @else {
+					@for(product of paginatedProducts; track product.id) {
+						<tr>
+							<td>
+								<div class="product-image">
+									<img [src]="product.logo" alt="{{ product.name }} logo" width="50" (error)="onImageError($event)">
+								</div>
+							</td>
+							<td [title]="'ID: '+product.id">{{ product.name }}</td>
+							<td>{{ product.description }}</td>
+							<td>{{ product.dateRelease | date : 'dd/MM/yyyy' }}</td>
+							<td>{{ product.dateRevision | date : 'dd/MM/yyyy' }}</td>
+							<td>
+								<div class="action-menu-wrapper">
+									<button class="bp-button tertiary action-menu-trigger" type="button" (click)="toggleMenu(product, $event)">
+										<img src="/more-vertical.svg" alt="Más opciones" width="26" />
+									</button>
+									@if (isMenuOpen(product.id)) {
+										<div class="action-menu" (click)="$event.stopPropagation()">
+											<button type="button" class="action-menu-item" (click)="editProduct(product)">Editar</button>
+											<button type="button" class="action-menu-item danger" (click)="removeProduct(product)">Eliminar</button>
+										</div>
+									}
+								</div>
+							</td>
+						</tr>
+					}
 				}
 			</tbody>
 		</table>

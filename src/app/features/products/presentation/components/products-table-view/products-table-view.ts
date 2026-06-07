@@ -14,6 +14,7 @@ import { FormMode } from '@shared/enums/form-mode.enum';
 export class ProductsTableView {
 
   @Input({ required: true }) products!: Product[];
+  @Input() loading = false;
   @Output() openForm = new EventEmitter<{ mode: FormMode, product?: Product }>();
   @Output() confirmDeleteProduct = new EventEmitter<Product>();
   @ViewChild('tableContainer', { static: true }) tableContainer!: ElementRef<HTMLElement>;
@@ -22,6 +23,7 @@ export class ProductsTableView {
   public currentPage = 1;
   private _searchTerm = '';
   public openMenuProductId: string | null = null;
+  public readonly skeletonRows = Array.from({ length: 5 });
 
   public readonly DESCRIPTION_TOOLTIP = 'Esta es la descripción del producto. Proporciona más detalles sobre el producto.';
   public readonly RELEASE_TOOLTIP = 'Esta es la fecha cuando se lanzó por primera vez el producto.';

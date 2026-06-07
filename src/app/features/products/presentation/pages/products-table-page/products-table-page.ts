@@ -16,6 +16,7 @@ import { Product } from '@features/products/domain/entities/product.entity';
       (confirmDeleteProduct)="onConfirmDeleteProduct($event)">
     </bp-products-table-view>
     <bp-confirmation-modal-view
+      [message]="confirmationMessage"
       [showModal]="showDeleteConfirmation"
       (close)="showDeleteConfirmation = false"
       (confirm)="onDeleteProduct()">
@@ -25,12 +26,19 @@ import { Product } from '@features/products/domain/entities/product.entity';
 export class ProductsTablePage implements OnInit {
 
   public showDeleteConfirmation = false;
-  private _selectedProductId: string | null = null;
+  public selectedProduct: Product | undefined;
 
   constructor(
     public readonly productsFacade: ProductsFacade,
     private readonly _router: Router
   ) { }
+
+  get confirmationMessage(): string {
+    if (!this.selectedProduct) {
+      return '¿Estás seguro de que deseas eliminar este producto?';
+    }
+    return `¿Estás seguro de que deseas eliminar el producto "${this.selectedProduct.name}"?`;
+  }
 
   ngOnInit(): void {
     this.productsFacade.loadProducts();
@@ -48,15 +56,15 @@ export class ProductsTablePage implements OnInit {
 
   onConfirmDeleteProduct(product: Product) {
     this.showDeleteConfirmation = true;
-    this._selectedProductId = product.id;
+    this.selectedProduct = product;
   }
 
   onDeleteProduct() {
-    if (!this._selectedProductId) {
+    if (!this.selectedProduct) {
       console.error('No product selected for deletion');
       return;
     }
-    this.productsFacade.deleteProduct(this._selectedProductId).subscribe(() => {
+    this.productsFacade.deleteProduct(this.selectedProduct.id).subscribe(() => {
       this.showDeleteConfirmation = false;
     });
   }

@@ -8,8 +8,8 @@ export class ProductMapper {
 			name: dto.name,
 			description: dto.description,
 			logo: dto.logo,
-			dateRelease: new Date(dto.date_release),
-			dateRevision: new Date(dto.date_revision),
+			dateRelease: dto.date_release,
+			dateRevision: dto.date_revision,
 		};
 	}
 	static toDto(entity: Product): ProductDto {

@@ -164,3 +164,15 @@
 .width-200 {
   width: 200px;
 }
+
+.responsive-container {
+  width: 100%;
+  overflow: auto;
+}
+
+@media (max-width: 768px) {
+  .table-pagination {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}

@@ -1,5 +1,5 @@
-import { Component, EventEmitter, inject, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
-import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Product } from '@features/products/domain/entities/product.entity';
 import { FormMode } from '@shared/enums/form-mode.enum';
 
@@ -22,16 +22,18 @@ export class ProductsFormView implements OnChanges {
   public readonly CREATE = FormMode.CREATE;
   public readonly UPDATE = FormMode.UPDATE;
 
-  private readonly _formBuilder = inject(FormBuilder);
+  public productForm: FormGroup;
 
-  productForm = this._formBuilder.group({
-    id: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(10)]],
-    name: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(100)]],
-    description: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(200)]],
-    logo: ['', [Validators.required]],
-    dateRelease: ['', [Validators.required]],
-    dateRevision: ['', [Validators.required]],
-  });
+  constructor(private readonly _formBuilder: FormBuilder) {
+    this.productForm = this._formBuilder.group({
+      id: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(10)]],
+      name: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(100)]],
+      description: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(200)]],
+      logo: ['', [Validators.required]],
+      dateRelease: ['', [Validators.required]],
+      dateRevision: ['', [Validators.required]],
+    });
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['product']) {

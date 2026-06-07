@@ -10,9 +10,7 @@ import { ProductDto } from "../dtos/product.dto";
 @Injectable()
 export class ProductApiRepository extends ProductRepository {
 
-	private readonly _httpClient = inject(HttpClient);
-
-	constructor() {
+	constructor(private readonly _httpClient: HttpClient) {
 		super();
 	}
 

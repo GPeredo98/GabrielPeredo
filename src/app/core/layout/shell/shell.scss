@@ -3,3 +3,9 @@
 	min-height: calc(100vh - 64px);
 	background: #f3f4f6;
 }
+
+@media (max-width: 768px) {
+	.content {
+		padding: 0.5rem;
+	}
+}

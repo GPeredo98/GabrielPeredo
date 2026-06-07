@@ -4,46 +4,48 @@
 		<input type="text" placeholder="Buscar..." [(ngModel)]="searchTerm" class="bp-input width-200" />
 		<button class="bp-button primary" (click)="addProduct()">Agregar</button>
 	</div>
-	<table class="table-body">
-		<thead>
-			<tr>
-				<th>Logo</th>
-				<th>Nombre del producto</th>
-				<th>Descripción <bp-info-tooltip-view [text]="DESCRIPTION_TOOLTIP" /></th>
-				<th>Fecha de liberación <bp-info-tooltip-view [text]="RELEASE_TOOLTIP" /></th>
-				<th>Fecha de reestructuración <bp-info-tooltip-view [text]="REVISION_TOOLTIP" /></th>
-				<th><span hidden>Acciones</span></th>
-			</tr>
-		</thead>
-		<tbody>
-			@for(product of paginatedProducts; track product.id) {
+	<div class="responsive-container">
+		<table class="table-body">
+			<thead>
 				<tr>
-					<td>
-						<div class="product-image">
-							<img [src]="product.logo" alt="{{ product.name }} logo" width="50" (error)="onImageError($event)">
-						</div>
-					</td>
-					<td [title]="'ID: '+product.id">{{ product.name }}</td>
-					<td>{{ product.description }}</td>
-					<td>{{ product.dateRelease | date }}</td>
-					<td>{{ product.dateRevision | date }}</td>
-					<td>
-						<div class="action-menu-wrapper">
-							<button class="bp-button tertiary action-menu-trigger" type="button" (click)="toggleMenu(product, $event)">
-								<img src="/more-vertical.svg" alt="Más opciones" width="26" />
-							</button>
-							@if (isMenuOpen(product.id)) {
-								<div class="action-menu" (click)="$event.stopPropagation()">
-									<button type="button" class="action-menu-item" (click)="editProduct(product)">Editar</button>
-									<button type="button" class="action-menu-item danger" (click)="removeProduct(product)">Eliminar</button>
-								</div>
-							}
-						</div>
-					</td>
+					<th>Logo</th>
+					<th>Nombre del producto</th>
+					<th>Descripción <bp-info-tooltip-view [text]="DESCRIPTION_TOOLTIP" /></th>
+					<th>Fecha de liberación <bp-info-tooltip-view [text]="RELEASE_TOOLTIP" /></th>
+					<th>Fecha de reestructuración <bp-info-tooltip-view [text]="REVISION_TOOLTIP" /></th>
+					<th><span hidden>Acciones</span></th>
 				</tr>
-			}
-		</tbody>
-	</table>
+			</thead>
+			<tbody>
+				@for(product of paginatedProducts; track product.id) {
+					<tr>
+						<td>
+							<div class="product-image">
+								<img [src]="product.logo" alt="{{ product.name }} logo" width="50" (error)="onImageError($event)">
+							</div>
+						</td>
+						<td [title]="'ID: '+product.id">{{ product.name }}</td>
+						<td>{{ product.description }}</td>
+						<td>{{ product.dateRelease | date : 'dd/MM/yyyy' }}</td>
+						<td>{{ product.dateRevision | date : 'dd/MM/yyyy' }}</td>
+						<td>
+							<div class="action-menu-wrapper">
+								<button class="bp-button tertiary action-menu-trigger" type="button" (click)="toggleMenu(product, $event)">
+									<img src="/more-vertical.svg" alt="Más opciones" width="26" />
+								</button>
+								@if (isMenuOpen(product.id)) {
+									<div class="action-menu" (click)="$event.stopPropagation()">
+										<button type="button" class="action-menu-item" (click)="editProduct(product)">Editar</button>
+										<button type="button" class="action-menu-item danger" (click)="removeProduct(product)">Eliminar</button>
+									</div>
+								}
+							</div>
+						</td>
+					</tr>
+				}
+			</tbody>
+		</table>
+	</div>
 	<div class="table-pagination">
 		<span>{{ totalResults }} resultados</span>
 		<div>

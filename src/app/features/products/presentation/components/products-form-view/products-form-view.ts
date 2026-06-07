@@ -13,13 +13,12 @@ import { pastDateValidator } from '@shared/validators/past-date.validator';
 export class ProductsFormView implements OnInit, OnChanges {
 
   @Input() formMode: FormMode = FormMode.CREATE;
-  @Input() product: Product | null = null;
+  @Input() initialValue: Product | undefined;
   @Input() saving = false;
 
-  @Output() createProduct = new EventEmitter<Product>();
-  @Output() updateProduct = new EventEmitter<Product>();
+  @Output() submitForm = new EventEmitter<Product>();
 
-  private _initialProduct: Product | null = null;
+  private _initialValue: Product | undefined;
   private _isSubmitting = false;
 
   public readonly CREATE = FormMode.CREATE;
@@ -54,8 +53,8 @@ export class ProductsFormView implements OnInit, OnChanges {
       this._isSubmitting = this.saving;
     }
 
-    if (changes['product']) {
-      this._loadProductInForm();
+    if (changes['initialValue']) {
+      this._loadInitialValueInForm();
     }
   }
 
@@ -102,8 +101,8 @@ export class ProductsFormView implements OnInit, OnChanges {
       return;
     }
 
-    if (this.formMode === FormMode.UPDATE && this._initialProduct) {
-      this._patchForm(this._initialProduct);
+    if (this.formMode === FormMode.UPDATE && this._initialValue) {
+      this._patchForm(this._initialValue);
       this.productForm.markAsPristine();
       this.productForm.markAsUntouched();
       return;
@@ -128,21 +127,16 @@ export class ProductsFormView implements OnInit, OnChanges {
     this._isSubmitting = true;
 
     const formValue = this.productForm.getRawValue();
-    const product: Product = {
+    const payload: Product = {
       id: formValue.id ?? '',
       name: formValue.name ?? '',
       description: formValue.description ?? '',
       logo: formValue.logo ?? '',
-      dateRelease: new Date(formValue.dateRelease ?? ''),
-      dateRevision: new Date(formValue.dateRevision ?? ''),
+      dateRelease: formValue.dateRelease ?? '',
+      dateRevision: formValue.dateRevision ?? '',
     };
 
-    if (this.formMode === FormMode.UPDATE) {
-      this.updateProduct.emit(product);
-      return;
-    }
-
-    this.createProduct.emit(product);
+    this.submitForm.emit(payload);
   }
 
   private _addOneYear(dateStr: string): string {
@@ -155,30 +149,26 @@ export class ProductsFormView implements OnInit, OnChanges {
     return `${newYear}-${newMonth}-${newDay}`;
   }
 
-  private _loadProductInForm(): void {
-    if (!this.product) {
+  private _loadInitialValueInForm(): void {
+    if (!this.initialValue) {
       return;
     }
 
-    this._initialProduct = this.product;
-    this._patchForm(this.product);
+    this._initialValue = this.initialValue;
+    this._patchForm(this.initialValue);
     this.productForm.markAsPristine();
     this.productForm.markAsUntouched();
   }
 
-  private _patchForm(product: Product): void {
+  private _patchForm(value: Product): void {
     this.productForm.patchValue({
-      id: product.id,
-      name: product.name,
-      description: product.description,
-      logo: product.logo,
-      dateRelease: this._toDateInputValue(product.dateRelease),
-      dateRevision: this._toDateInputValue(product.dateRevision),
+      id: value.id,
+      name: value.name,
+      description: value.description,
+      logo: value.logo,
+      dateRelease: value.dateRelease,
+      dateRevision: value.dateRevision,
     });
-  }
-
-  private _toDateInputValue(date: Date): string {
-    return new Date(date).toISOString().split('T')[0];
   }
 
 }

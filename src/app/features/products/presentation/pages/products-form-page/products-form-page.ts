@@ -11,18 +11,17 @@ import { Product } from '@features/products/domain/entities/product.entity';
   template: `
     <bp-products-form-view
       [formMode]="formMode"
-      [product]="selectedProduct"
+      [initialValue]="initialFormValue"
       [saving]="productsFacade.isSaving()"
-      (createProduct)="onCreateProduct($event)"
-      (updateProduct)="onUpdateProduct($event)">
+      (submitForm)="onSubmitForm($event)">
     </bp-products-form-view>
   `
 })
 export class ProductsFormPage implements OnInit {
 
   public formMode: FormMode = FormMode.CREATE;
-  public selectedProduct: Product | null = null;
-  private _editingProductId: string | null = null;
+  public initialFormValue: Product | undefined;
+  private _editingProductId: string | undefined;
 
   constructor(
     public readonly productsFacade: ProductsFacade,
@@ -36,45 +35,37 @@ export class ProductsFormPage implements OnInit {
 
       const product = this.productsFacade.getProduct(this._editingProductId);
       if (product) {
-        this.selectedProduct = product;
+        this.initialFormValue = product;
       }
     });
   }
 
   ngOnInit(): void {
     const id = this._activatedRoute.snapshot.paramMap.get('id');
-    this._editingProductId = id;
-
     if (!id) {
       this.formMode = FormMode.CREATE;
       return;
     }
-
+    this._editingProductId = id;
     this.formMode = FormMode.UPDATE;
     const product = this.productsFacade.getProduct(id);
 
     if (product) {
-      this.selectedProduct = product;
+      this.initialFormValue = product;
       return;
     }
 
     this.productsFacade.loadProducts();
   }
 
-  public onCreateProduct(product: Product) {
-    this.productsFacade.createProduct(product).subscribe({
-      next: () => {
-        this._router.navigate(['/products']);
-      },
-      error: (err) => {
-        alert(err);
-      }
-    });
-  }
+  public onSubmitForm(formValue: Product) {
+    const product = formValue;
 
-  public onUpdateProduct(product: Product) {
-    const id = this._editingProductId ?? product.id;
-    this.productsFacade.updateProduct(id, product).subscribe({
+    const request$ = this.formMode === FormMode.UPDATE
+      ? this.productsFacade.updateProduct(this._editingProductId ?? product.id, product)
+      : this.productsFacade.createProduct(product);
+
+    request$.subscribe({
       next: () => {
         this._router.navigate(['/products']);
       },

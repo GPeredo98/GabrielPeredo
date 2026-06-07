@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { ProductRepository } from "../../domain/repositories/product.respository";
 import { switchMap } from "rxjs";
+import { Product } from "@features/products/domain/entities/product.entity";
 
 @Injectable({
   providedIn: 'root'
@@ -8,7 +9,7 @@ import { switchMap } from "rxjs";
 export class CreateProductUseCase {
   constructor(private _productRepository: ProductRepository) {}
 
-  execute(product: any) {
+  execute(product: Product) {
 	return this._productRepository.verifyExistingId(product.id).pipe(
 		switchMap(exists => {
 			if (exists) {

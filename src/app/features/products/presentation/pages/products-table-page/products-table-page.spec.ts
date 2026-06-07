@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ProductsTable } from './products-table';
+import { ProductsTablePage } from './products-table-page';
 
-describe('ProductsTable', () => {
-  let component: ProductsTable;
-  let fixture: ComponentFixture<ProductsTable>;
+describe('ProductsTablePage', () => {
+  let component: ProductsTablePage;
+  let fixture: ComponentFixture<ProductsTablePage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProductsTable]
+      imports: [ProductsTablePage]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ProductsTable);
+    fixture = TestBed.createComponent(ProductsTablePage);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

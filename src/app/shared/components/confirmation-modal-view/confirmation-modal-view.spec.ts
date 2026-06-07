@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { InfoTooltip } from './info-tooltip';
+import { ConfirmationModalView } from './confirmation-modal-view';
 
-describe('InfoTooltip', () => {
-  let component: InfoTooltip;
-  let fixture: ComponentFixture<InfoTooltip>;
+describe('ConfirmationModalView', () => {
+  let component: ConfirmationModalView;
+  let fixture: ComponentFixture<ConfirmationModalView>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [InfoTooltip]
+      imports: [ConfirmationModalView]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(InfoTooltip);
+    fixture = TestBed.createComponent(ConfirmationModalView);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

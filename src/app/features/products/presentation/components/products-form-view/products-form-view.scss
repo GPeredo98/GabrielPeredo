@@ -17,6 +17,35 @@
 		font-size: 0.8rem;
 		font-weight: 700;
 	}
+
+	.field-error {
+		margin-left: 5px;
+		font-size: 0.75rem;
+		color: #dc2626;
+	}
+}
+
+.bp-input {
+	border: 1px solid #d1d5db;
+	border-radius: 8px;
+	font-size: 0.95rem;
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+	&:focus {
+		outline: none;
+		border-color: #2563eb;
+		box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+	}
+
+	&.bp-input-invalid {
+		border-color: #dc2626;
+		box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+	}
+
+	&.bp-input-invalid:focus {
+		border-color: #dc2626;
+		box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
+	}
 }
 
 .form-header {

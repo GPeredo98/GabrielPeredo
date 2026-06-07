@@ -13,7 +13,15 @@ export const routes: Routes = [
 			},
 			{
 				path: 'products',
-				loadComponent: () => import('./features/products/presentation/pages/products-page/products-page').then(m => m.ProductsPage)
+				loadComponent: () => import('./features/products/presentation/pages/products-table-page/products-table-page').then(m => m.ProductsTablePage)
+			},
+			{
+				path: 'products/add',
+				loadComponent: () => import('./features/products/presentation/pages/products-form-page/products-form-page').then(m => m.ProductsFormPage)
+			},
+			{
+				path: 'products/edit/:id',
+				loadComponent: () => import('./features/products/presentation/pages/products-form-page/products-form-page').then(m => m.ProductsFormPage)
 			}
 		]
 	}

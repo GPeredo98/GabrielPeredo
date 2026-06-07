@@ -1,4 +1,5 @@
-<div class="products-table-container">
+
+<div class="products-table-container" #tableContainer>
 	<div class="table-caption">
 		<input type="text" placeholder="Buscar..." [(ngModel)]="searchTerm" class="bp-input width-200" />
 		<button class="bp-button primary" (click)="addProduct()">Agregar</button>
@@ -8,9 +9,10 @@
 			<tr>
 				<th>Logo</th>
 				<th>Nombre del producto</th>
-				<th>Descripción <bp-info-tooltip [text]="DESCRIPTION_TOOLTIP" /></th>
-				<th>Fecha de liberación <bp-info-tooltip [text]="RELEASE_TOOLTIP" /></th>
-				<th>Fecha de reestructuración <bp-info-tooltip [text]="REVISION_TOOLTIP" /></th>
+				<th>Descripción <bp-info-tooltip-view [text]="DESCRIPTION_TOOLTIP" /></th>
+				<th>Fecha de liberación <bp-info-tooltip-view [text]="RELEASE_TOOLTIP" /></th>
+				<th>Fecha de reestructuración <bp-info-tooltip-view [text]="REVISION_TOOLTIP" /></th>
+				<th><span hidden>Acciones</span></th>
 			</tr>
 		</thead>
 		<tbody>
@@ -25,6 +27,19 @@
 					<td>{{ product.description }}</td>
 					<td>{{ product.dateRelease | date }}</td>
 					<td>{{ product.dateRevision | date }}</td>
+					<td>
+						<div class="action-menu-wrapper">
+							<button class="bp-button tertiary action-menu-trigger" type="button" (click)="toggleMenu(product, $event)">
+								<img src="/more-vertical.svg" alt="Más opciones" width="26" />
+							</button>
+							@if (isMenuOpen(product.id)) {
+								<div class="action-menu" (click)="$event.stopPropagation()">
+									<button type="button" class="action-menu-item" (click)="editProduct(product)">Editar</button>
+									<button type="button" class="action-menu-item danger" (click)="removeProduct(product)">Eliminar</button>
+								</div>
+							}
+						</div>
+					</td>
 				</tr>
 			}
 		</tbody>

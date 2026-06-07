@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ProductsPage } from './products-page';
+import { InfoTooltipView } from './info-tooltip-view';
 
-describe('ProductsPage', () => {
-  let component: ProductsPage;
-  let fixture: ComponentFixture<ProductsPage>;
+describe('InfoTooltipView', () => {
+  let component: InfoTooltipView;
+  let fixture: ComponentFixture<InfoTooltipView>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ProductsPage]
+      imports: [InfoTooltipView]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ProductsPage);
+    fixture = TestBed.createComponent(InfoTooltipView);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

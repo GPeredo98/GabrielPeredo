@@ -1,24 +1,27 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { Product } from '../../../domain/entities/product.entity';
+import { Component, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild } from '@angular/core';
+import { Product } from '@features/products/domain/entities/product.entity';
 import { DatePipe } from '@angular/common';
-import { InfoTooltip } from '@shared/components/info-tooltip/info-tooltip';
+import { InfoTooltipView } from '@shared/components/info-tooltip-view/info-tooltip-view';
 import { FormsModule } from '@angular/forms';
 import { FormMode } from '@shared/enums/form-mode.enum';
 
 @Component({
-  selector: 'bp-products-table',
-  imports: [DatePipe, InfoTooltip, FormsModule],
-  templateUrl: './products-table.html',
-  styleUrl: './products-table.scss',
+  selector: 'bp-products-table-view',
+  imports: [DatePipe, InfoTooltipView, FormsModule],
+  templateUrl: './products-table-view.html',
+  styleUrl: './products-table-view.scss',
 })
-export class ProductsTable {
+export class ProductsTableView {
 
   @Input({ required: true }) products!: Product[];
   @Output() openForm = new EventEmitter<{ mode: FormMode, product?: Product }>();
+  @Output() deleteProduct = new EventEmitter<Product>();
+  @ViewChild('tableContainer', { static: true }) tableContainer!: ElementRef<HTMLElement>;
 
   public pageSize = 5;
   public currentPage = 1;
   private _searchTerm = '';
+  public openMenuProductId: string | null = null;
 
   public readonly DESCRIPTION_TOOLTIP = 'Esta es la descripción del producto. Proporciona más detalles sobre el producto.';
   public readonly RELEASE_TOOLTIP = 'Esta es la fecha cuando se lanzó por primera vez el producto.';
@@ -80,6 +83,36 @@ export class ProductsTable {
 
   onPageSizeChange() {
     this.currentPage = 1;
+  }
+
+  toggleMenu(product: Product, event: MouseEvent) {
+    event.stopPropagation();
+    this.openMenuProductId = this.openMenuProductId === product.id ? null : product.id;
+  }
+
+  closeMenu() {
+    this.openMenuProductId = null;
+  }
+
+  isMenuOpen(productId: string): boolean {
+    return this.openMenuProductId === productId;
+  }
+
+  editProduct(product: Product) {
+    this.openForm.emit({ mode: FormMode.UPDATE, product });
+    this.closeMenu();
+  }
+
+  removeProduct(product: Product) {
+    this.deleteProduct.emit(product);
+    this.closeMenu();
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    if (!this.tableContainer?.nativeElement.contains(event.target as Node)) {
+      this.closeMenu();
+    }
   }
 
   onImageError(event: Event) {

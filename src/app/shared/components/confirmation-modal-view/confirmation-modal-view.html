@@ -1,0 +1,13 @@
+@if (showModal) {
+	<div class="modal-backdrop" (click)="close.emit()">
+		<div class="modal-container">
+			<div class="modal-content">
+				<p class="modal-message">{{ message }}</p>
+			</div>
+			<div class="modal-footer">
+				<button class="bp-button secondary" (click)="close.emit()">Cancelar</button>
+				<button class="bp-button primary" (click)="confirm.emit()">Confirmar</button>
+			</div>
+		</div>
+	</div>
+}

@@ -1,0 +1,55 @@
+<div class="products-form-container">
+	<div class="form-header">
+		<h2>{{ formMode === UPDATE ? 'FORMULARIO DE EDICIÓN' : 'FORMULARIO DE REGISTRO' }}</h2>
+	</div>
+	<div class="form-content">
+		<form class="bp-form" [formGroup]="productForm">
+			<div class="form-group">
+				<label for="id">ID</label>
+				<input id="id" class="bp-input" type="text" formControlName="id" [class.bp-input-invalid]="isFieldInvalid('id')" required />
+				@if (isFieldInvalid('id')) {
+					<span class="field-error">{{ getFieldError('id') }}</span>
+				}
+			</div>
+			<div class="form-group">
+				<label for="name">Nombre</label>
+				<input id="name" class="bp-input" type="text" formControlName="name" maxlength="100" [class.bp-input-invalid]="isFieldInvalid('name')" required />
+				@if (isFieldInvalid('name')) {
+					<span class="field-error">{{ getFieldError('name') }}</span>
+				}
+			</div>
+			<div class="form-group">
+				<label for="description">Descripción</label>
+				<textarea id="description" class="bp-input" formControlName="description" maxlength="200" [class.bp-input-invalid]="isFieldInvalid('description')" required></textarea>
+				@if (isFieldInvalid('description')) {
+					<span class="field-error">{{ getFieldError('description') }}</span>
+				}
+			</div>
+			<div class="form-group">
+				<label for="logo">URL del logo</label>
+				<input id="logo" class="bp-input" type="text" formControlName="logo" [class.bp-input-invalid]="isFieldInvalid('logo')" />
+				@if (isFieldInvalid('logo')) {
+					<span class="field-error">{{ getFieldError('logo') }}</span>
+				}
+			</div>
+			<div class="form-group">
+				<label for="dateRelease">Fecha de liberación</label>
+				<input id="dateRelease" class="bp-input" type="date" formControlName="dateRelease" [class.bp-input-invalid]="isFieldInvalid('dateRelease')" required />
+				@if (isFieldInvalid('dateRelease')) {
+					<span class="field-error">{{ getFieldError('dateRelease') }}</span>
+				}
+			</div>
+			<div class="form-group">
+				<label for="dateRevision">Fecha de revisión</label>
+				<input id="dateRevision" class="bp-input" type="date" formControlName="dateRevision" [class.bp-input-invalid]="isFieldInvalid('dateRevision')" />
+				@if (isFieldInvalid('dateRevision')) {
+					<span class="field-error">{{ getFieldError('dateRevision') }}</span>
+				}
+			</div>
+		</form>
+	</div>
+	<div class="form-footer">
+		<button class="bp-button secondary" type="submit" (click)="restartForm()">Reiniciar</button>
+		<button class="bp-button primary" type="submit" [disabled]="!productForm.valid" (click)="sendForm()">Enviar</button>
+	</div>
+</div>

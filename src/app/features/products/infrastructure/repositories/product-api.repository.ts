@@ -5,6 +5,7 @@ import { map, Observable } from "rxjs";
 import { GetProductsResponseDto } from "../dtos/get-products-response.dto";
 import { Product } from "../../domain/entities/product.entity";
 import { ProductMapper } from "../mappers/product.mapper";
+import { ProductDto } from "../dtos/product.dto";
 
 @Injectable()
 export class ProductApiRepository extends ProductRepository {
@@ -20,5 +21,17 @@ export class ProductApiRepository extends ProductRepository {
 		.pipe(
 			map(response => response.data.map(ProductMapper.toEntity))
 		)
+	}
+
+	override create(product: Product): Observable<Product> {
+		const payload = ProductMapper.toDto(product);
+		return this._httpClient.post<ProductDto>('/bp/products', payload)
+		.pipe(
+			map(product => ProductMapper.toEntity(product))
+		);
+	}
+
+	override verifyExistingId(id: string): Observable<boolean> {
+		return this._httpClient.get<boolean>(`/bp/products/verification/${id}`);
 	}
 }

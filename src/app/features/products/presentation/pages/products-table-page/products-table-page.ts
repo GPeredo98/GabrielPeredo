@@ -44,7 +44,7 @@ export class ProductsTablePage implements OnInit {
     this.productsFacade.loadProducts();
   }
 
-  onOpenForm(event: { mode: FormMode, product?: any }) {
+  public onOpenForm(event: { mode: FormMode, product?: any }) {
     if (event.mode === FormMode.CREATE) {
       this._router.navigate(['/products/add']);
     } else if (event.mode === FormMode.UPDATE && event.product) {
@@ -54,12 +54,12 @@ export class ProductsTablePage implements OnInit {
     }
   }
 
-  onConfirmDeleteProduct(product: Product) {
+  public onConfirmDeleteProduct(product: Product) {
     this.showDeleteConfirmation = true;
     this.selectedProduct = product;
   }
 
-  onDeleteProduct() {
+  public onDeleteProduct() {
     if (!this.selectedProduct) {
       console.error('No product selected for deletion');
       return;

@@ -1,7 +1,8 @@
-import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Product } from '@features/products/domain/entities/product.entity';
 import { FormMode } from '@shared/enums/form-mode.enum';
+import { pastDateValidator } from '@shared/validators/past-date.validator';
 
 @Component({
   selector: 'bp-products-form-view',
@@ -9,7 +10,7 @@ import { FormMode } from '@shared/enums/form-mode.enum';
   templateUrl: './products-form-view.html',
   styleUrl: './products-form-view.scss',
 })
-export class ProductsFormView implements OnChanges {
+export class ProductsFormView implements OnInit, OnChanges {
 
   @Input() formMode: FormMode = FormMode.CREATE;
   @Input() product: Product | null = null;
@@ -30,14 +31,25 @@ export class ProductsFormView implements OnChanges {
       name: ['', [Validators.required, Validators.minLength(5), Validators.maxLength(100)]],
       description: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(200)]],
       logo: ['', [Validators.required]],
-      dateRelease: ['', [Validators.required]],
-      dateRevision: ['', [Validators.required]],
+      dateRelease: ['', [Validators.required, pastDateValidator()]],
+      dateRevision: [{ value: '', disabled: true }, [Validators.required]],
+    });
+  }
+
+  get today(): string {
+    return new Date().toISOString().split('T')[0];
+  }
+
+  ngOnInit(): void {
+    this.productForm.get('dateRelease')?.valueChanges.subscribe(releaseDate => {
+      const revisionDate = releaseDate ? this._addOneYear(releaseDate) : '';
+      this.productForm.get('dateRevision')?.setValue(revisionDate);
     });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['product']) {
-      this.loadProductInForm();
+      this._loadProductInForm();
     }
   }
 
@@ -67,12 +79,17 @@ export class ProductsFormView implements OnChanges {
       return `No puede exceder ${requiredLength} caracteres.`;
     }
 
+    if (control.hasError('pastDate')) {
+      const today = new Date().toISOString().split('T')[0];
+      return `La fecha no debe ser anterior a ${today}.`;
+    }
+
     return 'El valor ingresado no es valido.';
   }
 
   public restartForm(): void {
     if (this.formMode === FormMode.UPDATE && this._initialProduct) {
-      this.patchForm(this._initialProduct);
+      this._patchForm(this._initialProduct);
       this.productForm.markAsPristine();
       this.productForm.markAsUntouched();
       return;
@@ -112,29 +129,39 @@ export class ProductsFormView implements OnChanges {
     this.createProduct.emit(product);
   }
 
-  private loadProductInForm(): void {
+  private _addOneYear(dateStr: string): string {
+    const [year, month, day] = dateStr.split('-').map(Number);
+    const date = new Date(year, month - 1, day);
+    date.setFullYear(date.getFullYear() + 1);
+    const newYear = date.getFullYear();
+    const newMonth = String(date.getMonth() + 1).padStart(2, '0');
+    const newDay = String(date.getDate()).padStart(2, '0');
+    return `${newYear}-${newMonth}-${newDay}`;
+  }
+
+  private _loadProductInForm(): void {
     if (!this.product) {
       return;
     }
 
     this._initialProduct = this.product;
-    this.patchForm(this.product);
+    this._patchForm(this.product);
     this.productForm.markAsPristine();
     this.productForm.markAsUntouched();
   }
 
-  private patchForm(product: Product): void {
+  private _patchForm(product: Product): void {
     this.productForm.patchValue({
       id: product.id,
       name: product.name,
       description: product.description,
       logo: product.logo,
-      dateRelease: this.toDateInputValue(product.dateRelease),
-      dateRevision: this.toDateInputValue(product.dateRevision),
+      dateRelease: this._toDateInputValue(product.dateRelease),
+      dateRevision: this._toDateInputValue(product.dateRevision),
     });
   }
 
-  private toDateInputValue(date: Date): string {
+  private _toDateInputValue(date: Date): string {
     return new Date(date).toISOString().split('T')[0];
   }
 

@@ -8,6 +8,4 @@ import { RouterOutlet } from '@angular/router';
   templateUrl: './shell.html',
   styleUrl: './shell.scss',
 })
-export class Shell {
-
-}
+export class Shell { }

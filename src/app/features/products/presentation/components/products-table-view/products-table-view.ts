@@ -78,50 +78,50 @@ export class ProductsTableView {
     return this.safeCurrentPage >= this.totalPages;
   }
 
-  previousPage() {
+  public previousPage() {
     if (this.isPreviousDisabled) return;
     this.currentPage = this.safeCurrentPage - 1;
   }
 
-  nextPage() {
+  public nextPage() {
     if (this.isNextDisabled) return;
     this.currentPage = this.safeCurrentPage + 1;
   }
 
-  onPageSizeChange() {
+  public onPageSizeChange() {
     this.currentPage = 1;
   }
 
-  toggleMenu(product: Product, event: MouseEvent) {
+  public toggleMenu(product: Product, event: MouseEvent) {
     event.stopPropagation();
     this.openMenuProductId = this.openMenuProductId === product.id ? null : product.id;
   }
 
-  closeMenu() {
+  public closeMenu() {
     this.openMenuProductId = null;
   }
 
-  isMenuOpen(productId: string): boolean {
+  public isMenuOpen(productId: string): boolean {
     return this.openMenuProductId === productId;
   }
 
-  editProduct(product: Product) {
+  public editProduct(product: Product) {
     this.openForm.emit({ mode: FormMode.UPDATE, product });
     this.closeMenu();
   }
 
-  removeProduct(product: Product) {
+  public removeProduct(product: Product) {
     this.confirmDeleteProduct.emit(product);
     this.closeMenu();
   }
 
-  onImageError(event: Event) {
+  public onImageError(event: Event) {
     const img = event.target as HTMLImageElement;
     img.onerror = null;
     img.src = '/placeholder.svg';
   }
 
-  addProduct() {
+  public addProduct() {
     this.openForm.emit({ mode: FormMode.CREATE });
   }
 }

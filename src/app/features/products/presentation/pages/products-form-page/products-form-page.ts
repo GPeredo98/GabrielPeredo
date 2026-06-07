@@ -60,7 +60,7 @@ export class ProductsFormPage implements OnInit {
     this.productsFacade.loadProducts();
   }
 
-  onCreateProduct(product: Product) {
+  public onCreateProduct(product: Product) {
     this.productsFacade.createProduct(product).subscribe({
       next: () => {
         this._router.navigate(['/products']);
@@ -71,7 +71,7 @@ export class ProductsFormPage implements OnInit {
     });
   }
 
-  onUpdateProduct(product: Product) {
+  public onUpdateProduct(product: Product) {
     const id = this._editingProductId ?? product.id;
     this.productsFacade.updateProduct(id, product).subscribe({
       next: () => {

@@ -6,21 +6,21 @@
 		<form class="bp-form" [formGroup]="productForm">
 			<div class="form-group">
 				<label for="id">ID</label>
-				<input id="id" class="bp-input" type="text" formControlName="id" [readonly]="formMode === UPDATE" [class.bp-input-invalid]="isFieldInvalid('id')" required />
+				<input id="id" class="bp-input" type="text" formControlName="id" [readonly]="formMode === UPDATE" [class.bp-input-invalid]="isFieldInvalid('id')" />
 				@if (isFieldInvalid('id')) {
 					<span class="field-error">{{ getFieldError('id') }}</span>
 				}
 			</div>
 			<div class="form-group">
 				<label for="name">Nombre</label>
-				<input id="name" class="bp-input" type="text" formControlName="name" maxlength="100" [class.bp-input-invalid]="isFieldInvalid('name')" required />
+				<input id="name" class="bp-input" type="text" formControlName="name" maxlength="100" [class.bp-input-invalid]="isFieldInvalid('name')" />
 				@if (isFieldInvalid('name')) {
 					<span class="field-error">{{ getFieldError('name') }}</span>
 				}
 			</div>
 			<div class="form-group">
 				<label for="description">Descripción</label>
-				<textarea id="description" class="bp-input" formControlName="description" maxlength="200" [class.bp-input-invalid]="isFieldInvalid('description')" required></textarea>
+				<textarea id="description" class="bp-input" formControlName="description" maxlength="200" [class.bp-input-invalid]="isFieldInvalid('description')"></textarea>
 				@if (isFieldInvalid('description')) {
 					<span class="field-error">{{ getFieldError('description') }}</span>
 				}
@@ -34,7 +34,7 @@
 			</div>
 			<div class="form-group">
 				<label for="dateRelease">Fecha de liberación</label>
-				<input id="dateRelease" class="bp-input" type="date" formControlName="dateRelease" [class.bp-input-invalid]="isFieldInvalid('dateRelease')" required />
+				<input id="dateRelease" class="bp-input" type="date" [min]="today" formControlName="dateRelease" [class.bp-input-invalid]="isFieldInvalid('dateRelease')" />
 				@if (isFieldInvalid('dateRelease')) {
 					<span class="field-error">{{ getFieldError('dateRelease') }}</span>
 				}

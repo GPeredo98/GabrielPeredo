@@ -34,4 +34,12 @@ export class ProductApiRepository extends ProductRepository {
 	override verifyExistingId(id: string): Observable<boolean> {
 		return this._httpClient.get<boolean>(`/bp/products/verification/${id}`);
 	}
+
+	override update(id: string, product: Product): Observable<Product> {
+		const payload = ProductMapper.toDto(product);
+		return this._httpClient.put<ProductDto>(`/bp/products/${id}`, payload)
+		.pipe(
+			map(updatedProduct => ProductMapper.toEntity(updatedProduct))
+		);
+	}
 }

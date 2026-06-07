@@ -2,9 +2,11 @@ import { Injectable, signal } from "@angular/core";
 import { Product } from "../../domain/entities/product.entity";
 import { GetProductsUseCase } from "../use-cases/get-products.use-case";
 import { CreateProductUseCase } from "../use-cases/create-product.use-case";
+import { Observable, tap } from "rxjs";
+import { UpdateProductUseCase } from "../use-cases/update-product.use-case";
 
 @Injectable({
-  providedIn: 'root'
+	providedIn: 'root'
 })
 export class ProductsFacade {
 
@@ -14,7 +16,8 @@ export class ProductsFacade {
 
 	constructor(
 		private readonly _getProductsUseCase: GetProductsUseCase,
-		private readonly _createProductUseCase: CreateProductUseCase
+		private readonly _createProductUseCase: CreateProductUseCase,
+		private readonly _updateProductUseCase: UpdateProductUseCase
 	) { }
 
 	public loadProducts() {
@@ -31,18 +34,42 @@ export class ProductsFacade {
 		});
 	}
 
-	public createProduct(product: Product) {
+	public getProduct(id: string): Product | undefined {
+		return this.products().find(product => product.id === id);
+	}
+
+	public createProduct(product: Product): Observable<Product> {
 		this.isSaving.set(true);
-		this._createProductUseCase.execute(product).subscribe({
-			next: (createdProduct) => {
-				this.products.update(products => [...products, createdProduct]);
-				this.isSaving.set(false);
-			},
-			error: (error) => {
-				console.error('Error creating product:', error);
-				this.isSaving.set(false);
-			}
-		});
+		return this._createProductUseCase.execute(product).pipe(
+			tap({
+				next: (createdProduct) => {
+					this.products.update(products => [...products, createdProduct]);
+					this.isSaving.set(false);
+				},
+				error: (error) => {
+					console.error('Error creating product:', error);
+					this.isSaving.set(false);
+				}
+			})
+		);
+	}
+
+	public updateProduct(id: string, product: Product): Observable<Product> {
+		this.isSaving.set(true);
+		return this._updateProductUseCase.execute(id, product).pipe(
+			tap({
+				next: (updatedProduct) => {
+					this.products.update(products =>
+						products.map(currentProduct => currentProduct.id === id ? updatedProduct : currentProduct)
+					);
+					this.isSaving.set(false);
+				},
+				error: (error) => {
+					console.error('Error updating product:', error);
+					this.isSaving.set(false);
+				}
+			})
+		);
 	}
 
 }

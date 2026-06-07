@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { ProductsTableView } from '@features/products/presentation/components/products-table-view/products-table-view';
 import { ProductsFacade } from '@features/products/application/facades/products.facade';
 import { ConfirmationModalView } from '@shared/components/confirmation-modal-view/confirmation-modal-view';
+import { Router } from '@angular/router';
+import { FormMode } from '@shared/enums/form-mode.enum';
 
 @Component({
   selector: 'bp-products-table-page',
@@ -21,28 +23,28 @@ import { ConfirmationModalView } from '@shared/components/confirmation-modal-vie
 })
 export class ProductsTablePage implements OnInit {
 
-  public currentView: 'table' | 'form' = 'table';
   public showDeleteConfirmation = false;
 
   constructor(
-    public readonly productsFacade: ProductsFacade
+    public readonly productsFacade: ProductsFacade,
+    private readonly _router: Router
   ) { }
 
   ngOnInit(): void {
     this.productsFacade.loadProducts();
   }
 
-  onOpenForm(event: { mode: string, product?: any }) {
-    this.currentView = 'form';
+  onOpenForm(event: { mode: FormMode, product?: any }) {
+    if (event.mode === FormMode.CREATE) {
+      this._router.navigate(['/products/add']);
+    } else if (event.mode === FormMode.UPDATE && event.product) {
+      this._router.navigate(['/products/edit', event.product.id]);
+    } else {
+      console.error('Invalid form mode or missing product data');
+    }
   }
 
   onBack() {
-    this.currentView = 'table';
-  }
-
-  onCreateProduct(product: any) {
-    this.currentView = 'table';
-    this.productsFacade.createProduct(product);
   }
 
   onDeleteProduct() {

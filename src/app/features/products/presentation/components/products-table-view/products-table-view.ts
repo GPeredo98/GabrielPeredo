@@ -27,6 +27,13 @@ export class ProductsTableView {
   public readonly RELEASE_TOOLTIP = 'Esta es la fecha cuando se lanzó por primera vez el producto.';
   public readonly REVISION_TOOLTIP = 'Esta es la fecha cuando se revisó por última vez el producto.';
 
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    if (!this.tableContainer?.nativeElement.contains(event.target as Node)) {
+      this.closeMenu();
+    }
+  }
+
   get searchTerm(): string {
     return this._searchTerm;
   }
@@ -106,13 +113,6 @@ export class ProductsTableView {
   removeProduct(product: Product) {
     this.deleteProduct.emit(product);
     this.closeMenu();
-  }
-
-  @HostListener('document:click', ['$event'])
-  onDocumentClick(event: MouseEvent) {
-    if (!this.tableContainer?.nativeElement.contains(event.target as Node)) {
-      this.closeMenu();
-    }
   }
 
   onImageError(event: Event) {

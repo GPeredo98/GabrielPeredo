@@ -23,7 +23,7 @@
 							<img [src]="product.logo" alt="{{ product.name }} logo" width="50" (error)="onImageError($event)">
 						</div>
 					</td>
-					<td>{{ product.name }}</td>
+					<td [title]="'ID: '+product.id">{{ product.name }}</td>
 					<td>{{ product.description }}</td>
 					<td>{{ product.dateRelease | date }}</td>
 					<td>{{ product.dateRevision | date }}</td>

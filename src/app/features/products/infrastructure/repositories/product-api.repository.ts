@@ -42,4 +42,8 @@ export class ProductApiRepository extends ProductRepository {
 			map(updatedProduct => ProductMapper.toEntity(updatedProduct))
 		);
 	}
+
+	override delete(id: string): Observable<void> {
+		return this._httpClient.delete<void>(`/bp/products/${id}`);
+	}
 }

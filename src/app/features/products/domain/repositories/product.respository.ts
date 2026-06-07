@@ -6,5 +6,5 @@ export abstract class ProductRepository {
   abstract create(product: Product): Observable<Product>;
   abstract verifyExistingId(id: string): Observable<boolean>;
   abstract update(id: string, product: Product): Observable<Product>;
-//   abstract delete(id: number): Observable<void>;
+  abstract delete(id: string): Observable<void>;
 }

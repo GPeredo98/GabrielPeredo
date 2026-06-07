@@ -4,6 +4,7 @@ import { ProductsFacade } from '@features/products/application/facades/products.
 import { ConfirmationModalView } from '@shared/components/confirmation-modal-view/confirmation-modal-view';
 import { Router } from '@angular/router';
 import { FormMode } from '@shared/enums/form-mode.enum';
+import { Product } from '@features/products/domain/entities/product.entity';
 
 @Component({
   selector: 'bp-products-table-page',
@@ -12,7 +13,7 @@ import { FormMode } from '@shared/enums/form-mode.enum';
     <bp-products-table-view
       [products]="productsFacade.products()"
       (openForm)="onOpenForm($event)"
-      (deleteProduct)="showDeleteConfirmation = true">
+      (confirmDeleteProduct)="onConfirmDeleteProduct($event)">
     </bp-products-table-view>
     <bp-confirmation-modal-view
       [showModal]="showDeleteConfirmation"
@@ -24,6 +25,7 @@ import { FormMode } from '@shared/enums/form-mode.enum';
 export class ProductsTablePage implements OnInit {
 
   public showDeleteConfirmation = false;
+  private _selectedProductId: string | null = null;
 
   constructor(
     public readonly productsFacade: ProductsFacade,
@@ -44,11 +46,19 @@ export class ProductsTablePage implements OnInit {
     }
   }
 
-  onBack() {
+  onConfirmDeleteProduct(product: Product) {
+    this.showDeleteConfirmation = true;
+    this._selectedProductId = product.id;
   }
 
   onDeleteProduct() {
-    this.showDeleteConfirmation = true;
+    if (!this._selectedProductId) {
+      console.error('No product selected for deletion');
+      return;
+    }
+    this.productsFacade.deleteProduct(this._selectedProductId).subscribe(() => {
+      this.showDeleteConfirmation = false;
+    });
   }
 
 }

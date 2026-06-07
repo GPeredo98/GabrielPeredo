@@ -15,7 +15,7 @@ export class ProductsTableView {
 
   @Input({ required: true }) products!: Product[];
   @Output() openForm = new EventEmitter<{ mode: FormMode, product?: Product }>();
-  @Output() deleteProduct = new EventEmitter<Product>();
+  @Output() confirmDeleteProduct = new EventEmitter<Product>();
   @ViewChild('tableContainer', { static: true }) tableContainer!: ElementRef<HTMLElement>;
 
   public pageSize = 5;
@@ -111,7 +111,7 @@ export class ProductsTableView {
   }
 
   removeProduct(product: Product) {
-    this.deleteProduct.emit(product);
+    this.confirmDeleteProduct.emit(product);
     this.closeMenu();
   }
 
